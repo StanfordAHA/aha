@@ -122,6 +122,12 @@ class Tests:
 
             width, height = 28, 16
             cols_removed, mu_oc_0 = 12, 32
+            voyager_cgra_tests_fp = [
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-quantize_mx_default::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_kernel0_RV_E64_MB",
+                "mamba2_prefill-softplus::add_softplus_fp_mamba2_prefill_pass0_RV_E64_MB",
+                "mamba2_prefill-permute_2::transpose_fp_mamba2_prefill_permute_2_k0_RV_E64_MB",
+            ]
             sparse_tests = [
                 # pr_aha1
                 "vec_elemmul",
@@ -165,6 +171,9 @@ class Tests:
 
                 # BERT Value projection: All using gemm_reduction_tiling_workaround
                 "bert-submodule_1 -> zircon_2d_nop_post_bert_value_projection_kernel0_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-submodule_9 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_out_projection_kernel0_RV_E64_MB",
             ]
             glb_tests_fp_RV = Tests.glb_tests_fp_RV1
 
@@ -181,6 +190,10 @@ class Tests:
 
                 # LLaMA Prefill SiLU
                 "llama_prefill-silu::add_gelu_pass2_fp_llama_prefill_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-cumsum::row_prefix_sum_fp_mamba2_prefill_RV_E64_MB",
+                "mamba2_prefill-mul_17::mamba_skip_gate_fp_mamba2_prefill_k0_RV_E64_MB",
             ]
             external_mu_tests = Tests.external_mu_tests_bert_attention
 
@@ -197,6 +210,9 @@ class Tests:
                 "llama_prefill-linear_mx_default_7 -> zircon_2d_psum_reduction_fp_post_llama_prefill_final_output_projection_kernel1_125_RV_E64_MB",
                 "llama_prefill-linear_mx_default_7 -> zircon_2d_psum_reduction_fp_post_llama_prefill_final_output_projection_kernel2_125_RV_E64_MB",
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-linear_mx_default_4 -> zircon_2d_nop_post_mamba2_prefill_lm_head_slice0_kernel0_RV_E64_MB",
             ]
             behavioral_mu_tests = [
                 "apps/mu2glb_path_balance_test_RV_E64",
@@ -222,6 +238,11 @@ class Tests:
                 "bert-linear_6::fully_connected_layer_fp_bert_pooling_kernel0_RV_E64_MB",
                 "bert-linear_6::fully_connected_layer_fp_bert_pooling_kernel1_RV_E64_MB",
                 "bert-linear_6::fully_connected_layer_fp_bert_pooling_kernel2_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-submodule_8::rms_norm_pass2_fp_mamba2_prefill_gated_norm_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_default_2::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_2_kernel0_RV_E64_MB",
+                "mamba2_prefill-permute::transpose_fp_mamba2_prefill_permute_k0_RV_E64_MB",
             ]
             external_mu_tests_fp = [
                 # Conv3_1 strided conv
@@ -238,11 +259,20 @@ class Tests:
                 # Conv5_x (K-DIM HOST TILING, INPUT ACTIVATION PADDING WORKAROUND)
                 "resnet18-submodule_18 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel0_RV_E64_MB",
                 "resnet18-submodule_18 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel1_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-linear_mx_default -> add_gelu_pass1_mu_input_fp_post_mamba2_prefill_z_projection_kernel7_RV_E64_MB",
             ]
 
         elif testname == "pr_aha4":
             width, height = 28, 16
             cols_removed, mu_oc_0 = 12, 32
+            voyager_cgra_tests_fp = [
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-mul_6::rms_norm_pass2_fp_mamba2_prefill_mul6_RV_E64_MB",
+                "mamba2_prefill-mul_9::mamba_decay_chain_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-exp_2::mamba_exp_fp_mamba2_prefill_exp2_RV_E64_MB",
+            ]
 
             glb_tests_RV = []
             behavioral_mu_tests = []
@@ -271,6 +301,9 @@ class Tests:
                 "llama_prefill-submodule_39 -> zircon_2d_psum_reduction_fp_post_llama_prefill_post_attn_projection_kernel1_RV_E64_MB",
                 "llama_prefill-submodule_39 -> zircon_2d_psum_reduction_fp_post_llama_prefill_post_attn_projection_kernel2_RV_E64_MB",
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-matmul_mx_261 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_BtXend_state_kernel0_RV_E64_MB",
             ]
 
             # Run dense ML tests
@@ -333,11 +366,19 @@ class Tests:
                 "llama_prefill-submodule_6::rope_fp_llama_prefill_key_kernel0_RV_E64_MB",
                 "llama_prefill-submodule_6::rope_fp_llama_prefill_key_kernel1_RV_E64_MB",
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-mul_10::rms_norm_pass2_fp_mamba2_prefill_mul10_k0_RV_E64_MB",
+                "mamba2_prefill-quantize_default_1::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_1_RV_E64_MB",
+                "mamba2_prefill-silu_1::depthwise_conv1d_silu_fp_mamba2_prefill_k0_RV_E64_MB",
             ]
             external_mu_tests_fp = [
                 # Conv1 (im2col-based, X-DIM HOST TILING)
                 "resnet18-submodule -> zircon_dequantize_relu_fp_post_conv1_kernel0_RV_E64_MB",
                 "resnet18-submodule -> zircon_dequantize_relu_fp_post_conv1_kernel1_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-matmul_mx_265 -> zircon_2d_broadcast_mul_fp_post_mamba2_prefill_Cstates_exp_kernel0_RV_E64_MB",
             ]
             hardcoded_dense_tests = [
                 "apps/unsharp_RV",
@@ -345,6 +386,12 @@ class Tests:
         elif testname == "pr_aha6":
             width, height = 28, 16
             cols_removed, mu_oc_0 = 12, 32
+            voyager_cgra_tests_fp = [
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-layer_norm_default::rms_norm_fp_mamba2_prefill_block_norm_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_4::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_4_kernel0_RV_E64_MB",
+                "mamba2_prefill-permute_1::mamba_x_dt_fp_mamba2_prefill_k0_RV_E64_MB",
+            ]
             glb_tests_RV = [
                 "apps/maxpooling_dense_rv_mem_buf_fp_RV_E64_MB",
             ]
@@ -378,10 +425,19 @@ class Tests:
                 "llama_prefill-submodule -> zircon_2d_psum_reduction_fp_post_llama_prefill_query_projection_kernel6_RV_E64_MB",
                 "llama_prefill-submodule -> zircon_2d_psum_reduction_fp_post_llama_prefill_query_projection_kernel7_RV_E64_MB",
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-linear_mx_default -> zircon_2d_nop_post_mamba2_prefill_z_projection_kernel0_RV_E64_MB",
             ]
         elif testname == "pr_aha7":
             width, height = 28, 16
             cols_removed, mu_oc_0 = 12, 32
+            voyager_cgra_tests_fp = [
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-submodule_8::rms_norm_pass1_fp_mamba2_prefill_gated_norm_RV_E64_MB",
+                "mamba2_prefill-quantize_default::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_kernel0_RV_E64_MB",
+                "mamba2_prefill-transpose::transpose_fp_mamba2_prefill_transpose_k0_RV_E64_MB",
+            ]
             glb_tests_fp_RV = Tests.glb_tests_fp_RV7
             external_mu_tests_fp = [
                 # BERT up projection layer + GELU pass 1: All using gemm_reduction_tiling_workaround; also with K-DIM HOST TILING for output tensor
@@ -404,6 +460,9 @@ class Tests:
 
                 "llama_prefill-linear_mx_default_4 -> add_gelu_pass1_mu_input_fp_post_llama_prefill_up_projection_kernel7_RV_E64_MB", # SiLU
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-linear_mx_default_1 -> zircon_2d_nop_post_mamba2_prefill_xBC_projection_kernel0_RV_E64_MB",
             ]
             behavioral_mu_tests_fp = []
 
@@ -447,6 +506,11 @@ class Tests:
                 "llama_prefill-quantize_mx_default_5::fused_e8m0_quant_single_IO_llama_prefill_quantize_mx_default_5_kernel0_RV_E64_MB", # 512, 8192
                 "llama_prefill-quantize_mx_default_7::fused_e8m0_quant_single_IO_llama_prefill_quantize_mx_default_7_kernel0_RV_E64_MB", # 512, 512
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-silu::add_gelu_pass2_fp_mamba2_prefill_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_1::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_1_RV_E64_MB",
+                "mamba2_prefill-mul_13::mamba_state_decay_fp_mamba2_prefill_mul13_lane_k0_RV_E64_MB",
             ]
 
             behavioral_mu_tests_fp = []
@@ -456,6 +520,9 @@ class Tests:
                 "llama_prefill-linear_mx_default_7 -> zircon_2d_nop_post_llama_prefill_final_output_projection_kernel0_1_RV_E64_MB",
                 "llama_prefill-linear_mx_default_7 -> zircon_2d_psum_reduction_fp_post_llama_prefill_final_output_projection_kernel1_1_RV_E64_MB",
                 "llama_prefill-linear_mx_default_7 -> zircon_2d_psum_reduction_fp_post_llama_prefill_final_output_projection_kernel2_1_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-matmul_mx -> zircon_2d_nop_post_mamba2_prefill_CBt_RV_E64_MB",
             ]
 
         elif testname == "pr_aha9":
@@ -487,6 +554,10 @@ class Tests:
                 "llama_prefill-mul_9::elemwise_mul_fp_llama_prefill_swish_kernel0_RV_E64_MB",
                 "llama_prefill-mul_9::elemwise_mul_fp_llama_prefill_swish_kernel1_RV_E64_MB",
 
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-quantize_mx_default_2::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_2_RV_E64_MB",
+                "mamba2_prefill-mul_11::mamba_x_end_fp_mamba2_prefill_k0_RV_E64_MB",
             ]
             external_mu_tests_fp = [
                 # ResNet-18 Conv5_x (K-DIM HOST TILING, INPUT ACTIVATION PADDING WORKAROUND)
@@ -495,6 +566,10 @@ class Tests:
 
                 "resnet18-submodule_20 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel0_RV_E64_MB",
                 "resnet18-submodule_20 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel1_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill (daily: first tile/kernel only; the full set runs in "full")
+                "mamba2_prefill-submodule_4 -> zircon_2d_nop_post_mamba2_prefill_dt_projection_kernel0_RV_E64_MB",
+                "mamba2_prefill-matmul_mx_68 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_scorex_yoff_kernel0_RV_E64_MB",
             ]
 
         # PR_AHA test suite for aha-repo push/pull;
@@ -805,6 +880,63 @@ class Tests:
                 "llama_prefill-submodule_6::rope_fp_llama_prefill_key_kernel0_RV_E64_MB",
                 "llama_prefill-submodule_6::rope_fp_llama_prefill_key_kernel1_RV_E64_MB",
 
+                # Mamba2-1.3B Prefill RMS norms: block norm and norm_f in one pass (rms_norm_fp), gated norm in two passes (32-lane pass1, 2 channel-half pass2 kernels)
+                "mamba2_prefill-layer_norm_default::rms_norm_fp_mamba2_prefill_block_norm_kernel0_RV_E64_MB",
+                "mamba2_prefill-layer_norm_default_1::rms_norm_fp_mamba2_prefill_norm_f_kernel0_RV_E64_MB",
+                "mamba2_prefill-submodule_8::rms_norm_pass1_fp_mamba2_prefill_gated_norm_RV_E64_MB",
+                "mamba2_prefill-submodule_8::rms_norm_pass2_fp_mamba2_prefill_gated_norm_kernel0_RV_E64_MB",
+                "mamba2_prefill-submodule_8::rms_norm_pass2_fp_mamba2_prefill_gated_norm_kernel1_RV_E64_MB",
+
+                # Mamba2 quantize layers on the fused one-pass kernels (single_IO: blocks along dim -1; multi_IOs: calculate_mx_qparam + quantize, blocks along dim -2)
+                "mamba2_prefill-quantize_mx_default::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_1::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_1_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_2::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_2_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_3::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_3_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_4::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_4_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_mx_default_5::fused_e8m0_quant_single_IO_mamba2_prefill_quantize_mx_default_5_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_default::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_default_1::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_1_RV_E64_MB",
+                "mamba2_prefill-quantize_default_2::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_2_kernel0_RV_E64_MB",
+                "mamba2_prefill-quantize_default_3::fused_e8m0_quant_multi_IOs_mamba2_prefill_quantize_default_3_kernel0_RV_E64_MB",
+
+                # Mamba2 conv1d (4 taps) + bias + SiLU, channel tiles 0 and 543
+                "mamba2_prefill-silu_1::depthwise_conv1d_silu_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-silu_1::depthwise_conv1d_silu_fp_mamba2_prefill_k543_RV_E64_MB",
+
+                # Mamba2 softplus, 4 lane passes
+                "mamba2_prefill-softplus::add_softplus_fp_mamba2_prefill_pass0_RV_E64_MB",
+                "mamba2_prefill-softplus::add_softplus_fp_mamba2_prefill_pass1_RV_E64_MB",
+                "mamba2_prefill-softplus::add_softplus_fp_mamba2_prefill_pass2_RV_E64_MB",
+                "mamba2_prefill-softplus::add_softplus_fp_mamba2_prefill_pass3_RV_E64_MB",
+
+                # Mamba2 z_proj SiLU pass 2
+                "mamba2_prefill-silu::add_gelu_pass2_fp_mamba2_prefill_RV_E64_MB",
+
+                # Mamba2 elementwise multiplies, decay chain, exp and cumsum (first and last tile of each)
+                "mamba2_prefill-mul_6::rms_norm_pass2_fp_mamba2_prefill_mul6_RV_E64_MB",
+                "mamba2_prefill-mul_17::mamba_skip_gate_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-mul_17::mamba_skip_gate_fp_mamba2_prefill_k31_RV_E64_MB",
+                "mamba2_prefill-permute_1::mamba_x_dt_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-permute_1::mamba_x_dt_fp_mamba2_prefill_k63_RV_E64_MB",
+                "mamba2_prefill-mul_10::rms_norm_pass2_fp_mamba2_prefill_mul10_k0_RV_E64_MB",
+                "mamba2_prefill-mul_10::rms_norm_pass2_fp_mamba2_prefill_mul10_k127_RV_E64_MB",
+                "mamba2_prefill-mul_13::mamba_state_decay_fp_mamba2_prefill_mul13_lane_k0_RV_E64_MB",
+                "mamba2_prefill-mul_13::mamba_state_decay_fp_mamba2_prefill_mul13_lane_k7_RV_E64_MB",
+                "mamba2_prefill-mul_11::mamba_x_end_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-mul_11::mamba_x_end_fp_mamba2_prefill_k63_RV_E64_MB",
+                "mamba2_prefill-mul_9::mamba_decay_chain_fp_mamba2_prefill_k0_RV_E64_MB",
+                "mamba2_prefill-mul_9::mamba_decay_chain_fp_mamba2_prefill_k127_RV_E64_MB",
+                "mamba2_prefill-exp_2::mamba_exp_fp_mamba2_prefill_exp2_RV_E64_MB",
+                "mamba2_prefill-cumsum::row_prefix_sum_fp_mamba2_prefill_RV_E64_MB",
+
+                # Mamba2 transposes on transpose_fp (passes 0 and last)
+                "mamba2_prefill-transpose::transpose_fp_mamba2_prefill_transpose_k0_RV_E64_MB",
+                "mamba2_prefill-transpose::transpose_fp_mamba2_prefill_transpose_k31_RV_E64_MB",
+                "mamba2_prefill-permute::transpose_fp_mamba2_prefill_permute_k0_RV_E64_MB",
+                "mamba2_prefill-permute::transpose_fp_mamba2_prefill_permute_k15_RV_E64_MB",
+                "mamba2_prefill-permute_2::transpose_fp_mamba2_prefill_permute_2_k0_RV_E64_MB",
+                "mamba2_prefill-permute_2::transpose_fp_mamba2_prefill_permute_2_k31_RV_E64_MB",
+
                 # "fakegemm-quantize_default::zircon_quant_fp_fakegemm_RV_E64_MB",
 
             ]
@@ -1049,6 +1181,35 @@ class Tests:
                 "resnet18-submodule_20 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel1_RV_E64_MB",
                 "resnet18-submodule_20 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel2_RV_E64_MB",
                 "resnet18-submodule_20 -> zircon_deq_ResReLU_fp_post_conv5_x_kernel3_RV_E64_MB",
+
+                # Mamba2-1.3B Prefill z_proj -> SiLU (psum workaround): nop kernel, one psum kernel, the last kernel with SiLU pass 1
+                "mamba2_prefill-linear_mx_default -> zircon_2d_nop_post_mamba2_prefill_z_projection_kernel0_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_z_projection_kernel1_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default -> add_gelu_pass1_mu_input_fp_post_mamba2_prefill_z_projection_kernel7_RV_E64_MB",
+
+                # Mamba2 xBC_proj (psum workaround): nop kernel and one psum kernel
+                "mamba2_prefill-linear_mx_default_1 -> zircon_2d_nop_post_mamba2_prefill_xBC_projection_kernel0_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default_1 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_xBC_projection_kernel1_RV_E64_MB",
+
+                # Mamba2 dt_proj + dt_bias as the MU bias (psum workaround): nop kernel and one psum kernel
+                "mamba2_prefill-submodule_4 -> zircon_2d_nop_post_mamba2_prefill_dt_projection_kernel0_RV_E64_MB",
+                "mamba2_prefill-submodule_4 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_dt_projection_kernel3_RV_E64_MB",
+
+                # Mamba2 out_proj + residual (psum workaround, all psum): one psum kernel
+                "mamba2_prefill-submodule_9 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_out_projection_kernel0_RV_E64_MB",
+
+                # Mamba2 lm_head (psum workaround): nop kernel and one psum kernel of a 512-column K slice and of the 128-column tail slice
+                "mamba2_prefill-linear_mx_default_4 -> zircon_2d_nop_post_mamba2_prefill_lm_head_slice0_kernel0_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default_4 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_lm_head_slice0_kernel1_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default_4 -> zircon_2d_nop_post_mamba2_prefill_lm_head_slice1_kernel0_RV_E64_MB",
+                "mamba2_prefill-linear_mx_default_4 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_lm_head_slice1_kernel1_RV_E64_MB",
+
+                # Mamba2 SSD GEMMs: C@B^T, B^T@X_end + state add (K tiles 0 and 1), C@states * exp(a_cum), score@x + Y_off
+                "mamba2_prefill-matmul_mx -> zircon_2d_nop_post_mamba2_prefill_CBt_RV_E64_MB",
+                "mamba2_prefill-matmul_mx_261 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_BtXend_state_kernel0_RV_E64_MB",
+                "mamba2_prefill-matmul_mx_261 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_BtXend_state_kernel1_RV_E64_MB",
+                "mamba2_prefill-matmul_mx_265 -> zircon_2d_broadcast_mul_fp_post_mamba2_prefill_Cstates_exp_kernel0_RV_E64_MB",
+                "mamba2_prefill-matmul_mx_68 -> zircon_2d_psum_reduction_fp_post_mamba2_prefill_scorex_yoff_kernel0_RV_E64_MB",
             ]
 
             # Run dense ML tests
