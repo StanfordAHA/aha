@@ -3608,7 +3608,7 @@
             "ZIRCON_HARDCODED_TILING": "1",
             "YOFF_EPILOGUE_CHUNK": "1",
             "YOFF_EPILOGUE_HEAD": "0",
-            "YOFF_EPILOGUE_LIVE_TXT": "/aha/rerun_logs/2026-11-20/cstates_chunk1_nopb/step2_k0/hw_output.txt",
+            "YOFF_EPILOGUE_LIVE_TXT": "/aha/Halide-to-Hardware/apps/hardware_benchmarks/apps/zircon_2d_psum_reduction_fp/mamba2_prefill-scorex_yoff_live/cstates_chunk1_k0_hw_output.txt",
             "MANUAL_PATH_BALANCE_PLACER": "1",
             "POND_PATH_BALANCING": "1",
             "VOYAGER_GOLD": "1",
